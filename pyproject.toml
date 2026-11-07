@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optigpt"
+version = "1.0.0"
+description = "Structured attention-head pruning, AMP fine-tuning recovery, and OpenVINO NNCF INT8 deployment engine for causal language models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Amit Kumar", email = "kenseiamit@gmail.com"}]
+dependencies = [
+  "torch>=2.1.0,<3.0.0",
+  "transformers>=4.40.0,<5.0.0",
+  "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+quant = [
+  "optimum-intel>=1.18.0",
+  "neural-compressor>=3.0.0",
+  "openvino>=2024.4.0",
+  "nncf>=2.13.0",
+  "datasets>=2.18.0",
+]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.6.0",
+]
+
+[project.scripts]
+optigpt = "optigpt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
