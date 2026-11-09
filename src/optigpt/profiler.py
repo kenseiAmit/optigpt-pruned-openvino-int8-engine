@@ -42,3 +42,47 @@ def compute_shifted_perplexity(
         return float("inf")
     return math.exp(total_loss / total_tokens)
 
+
+def benchmark_generation_latency(
+    model: torch.nn.Module,
+    input_ids: torch.Tensor,
+    max_new_tokens: int = 16,
+    num_warmup: int = 1,
+    num_runs: int = 5,
+    pad_token_id: int = 0,
+) -> Dict[str, Any]:
+    """Benchmark per-token generation latency with median, std, and IQR statistics."""
+    device = next(model.parameters()).device
+    model.eval()
+    prompt_ids = input_ids.to(device)
+    with torch.no_grad():
+        for _ in range(num_warmup):
+            _ = model.generate(
+                prompt_ids,
+                min_new_tokens=max_new_tokens,
+                max_new_tokens=max_new_tokens,
+                do_sample=False,
+                pad_token_id=pad_token_id,
+            )
+    latencies = []
+    for _ in range(num_runs):
+        t0 = time.perf_counter()
+        with torch.no_grad():
+            _ = model.generate(
+                prompt_ids,
+                min_new_tokens=max_new_tokens,
+                max_new_tokens=max_new_tokens,
+                do_sample=False,
+                pad_token_id=pad_token_id,
+            )
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        latencies.append(elapsed_ms / max(1, max_new_tokens))
+    arr = np.asarray(latencies, dtype=np.float64)
+    median = float(np.median(arr))
+    return {
+        "median_ms_per_tok": median,
+        "throughput_tok_s": 1000.0 / median if median > 0 else 0.0,
+        "std_ms": float(np.std(arr, ddof=1)) if len(arr) > 1 else 0.0,
+        "iqr_ms": float(np.percentile(arr, 75) - np.percentile(arr, 25)),
+        "runs": [float(x) for x in arr],
+    }
