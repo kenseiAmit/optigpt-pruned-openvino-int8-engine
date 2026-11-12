@@ -1,0 +1,51 @@
+{
+  "model": "gpt2",
+  "hardware_gpu": "NVIDIA Tesla T4 (14.56 GB VRAM)",
+  "openvino_version": "2024.4.0",
+  "nncf_version": "2.13.0",
+  "ir_fake_quantize_nodes": 73,
+  "ir_logit_cosine_similarity": 0.99995,
+  "ir_directory_mb": 118.56,
+  "stages": [
+    {
+      "stage": "Baseline (FP16 GPU)",
+      "device": "cuda",
+      "latency_ms_tok": 11.15,
+      "throughput_tok_s": 89.66,
+      "perplexity": 39.75,
+      "memory": "268.9 MB VRAM"
+    },
+    {
+      "stage": "Pruned Pre-FT (-20% Heads)",
+      "device": "cuda",
+      "latency_ms_tok": 13.66,
+      "throughput_tok_s": 73.23,
+      "perplexity": 639.63,
+      "memory": "263.4 MB VRAM"
+    },
+    {
+      "stage": "Pruned + Fine-Tuned (FP16 GPU)",
+      "device": "cuda",
+      "latency_ms_tok": 13.66,
+      "throughput_tok_s": 73.23,
+      "perplexity": 44.24,
+      "memory": "263.4 MB VRAM"
+    },
+    {
+      "stage": "INC Static INT8 (CPU)",
+      "device": "cpu",
+      "latency_ms_tok": 29.44,
+      "throughput_tok_s": 33.97,
+      "perplexity": 90.85,
+      "memory": "383.43 MB ckpt"
+    },
+    {
+      "stage": "OpenVINO NNCF INT8 IR (CPU)",
+      "device": "cpu",
+      "latency_ms_tok": 26.78,
+      "throughput_tok_s": 37.34,
+      "perplexity": 90.52,
+      "memory": "118.56 MB IR"
+    }
+  ]
+}
