@@ -43,3 +43,12 @@
 | **GPU Peak VRAM** | **CPU Peak RSS RAM** |
 | ![GPU VRAM](docs/images/charts/memory_usage_gpu_vram.png) | ![CPU RAM](docs/images/charts/memory_usage_cpu_ram.png) |
 
+## Quickstart
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest -v
+optigpt inspect-ir
+optigpt report
+```
