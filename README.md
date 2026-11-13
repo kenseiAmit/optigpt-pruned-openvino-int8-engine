@@ -25,3 +25,21 @@
 
 | Optimization Stage | Device | Median Latency | Throughput | WikiText-2 PPL | Memory / Artifact |
 | :--- | :---: | :---: | :---: | :---: | :---: |
+| Baseline (`FP16`) | CUDA T4 | `11.15 ms/tok` | `89.66 tok/s` | `39.75` | `268.9 MB` Peak VRAM |
+| Pruned Pre-Finetune (`-20%` Heads) | CUDA T4 | `13.66 ms/tok` | `73.23 tok/s` | `639.63` | `263.4 MB` Peak VRAM |
+| Pruned + Fine-Tuned (`3 Epochs`) | CUDA T4 | `13.66 ms/tok` | `73.23 tok/s` | **`44.24`** | `263.4 MB` Peak VRAM |
+| INC Static INT8 PTQ | CPU | `29.44 ms/tok` | `33.97 tok/s` | `90.85` | `383.43 MB` ckpt |
+| **OpenVINO NNCF INT8 IR** | **CPU** | **`26.78 ms/tok`** | **`37.34 tok/s`** | **`90.52`** | **`118.56 MB` IR (`73` FQ ops)** |
+
+<p align="center">
+  <img src="assets/live-demo.svg" alt="OptiGPT CLI Trace" width="92%" />
+</p>
+
+## Empirical Benchmark Charts
+
+| Latency Comparison | Perplexity Recovery |
+| :---: | :---: |
+| ![Latency](docs/images/charts/latency_comparison.png) | ![Perplexity](docs/images/charts/perplexity_comparison.png) |
+| **GPU Peak VRAM** | **CPU Peak RSS RAM** |
+| ![GPU VRAM](docs/images/charts/memory_usage_gpu_vram.png) | ![CPU RAM](docs/images/charts/memory_usage_cpu_ram.png) |
+
