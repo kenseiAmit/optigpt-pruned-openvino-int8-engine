@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" width="920" height="280">
+  <rect width="920" height="280" rx="14" fill="#0F172A" stroke="#334155"/>
+  <circle cx="24" cy="22" r="6" fill="#EF4444"/><circle cx="44" cy="22" r="6" fill="#F59E0B"/><circle cx="64" cy="22" r="6" fill="#10B981"/>
+  <text x="90" y="26" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">optigpt — inspect-ir &amp; stage report</text>
+  <g font-family="ui-monospace, monospace" font-size="12.5" fill="#E2E8F0">
+    <text x="24" y="64" fill="#38BDF8">$ optigpt inspect-ir --xml configs/gpt2_pruned_openvino_ir/openvino_model.xml</text>
+    <text x="24" y="88" fill="#A7F3D0">{"ir_version": "11", "total_layers": 1110, "fake_quantize_nodes": 73, "int8_quantized": true}</text>
+    <text x="24" y="122" fill="#38BDF8">$ optigpt report</text>
+    <text x="24" y="146">Baseline (FP16 GPU)              |  11.15 ms/tok | 89.66 tok/s | PPL 39.75</text>
+    <text x="24" y="168">Pruned Pre-FT (-20% Heads)       |  13.66 ms/tok | 73.23 tok/s | PPL 639.63</text>
+    <text x="24" y="190">Pruned + Fine-Tuned (FP16 GPU)   |  13.66 ms/tok | 73.23 tok/s | PPL 44.24</text>
+    <text x="24" y="212">INC Static INT8 (CPU)            |  29.44 ms/tok | 33.97 tok/s | PPL 90.85</text>
+    <text x="24" y="234" fill="#34D399">OpenVINO NNCF INT8 IR (CPU)      |  26.78 ms/tok | 37.34 tok/s | PPL 90.52 (cos=0.99995)</text>
+  </g>
+</svg>

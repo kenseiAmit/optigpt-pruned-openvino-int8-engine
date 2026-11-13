@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 300" width="1120" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/><stop offset="55%" stop-color="#111827"/><stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7"/><stop offset="50%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="1120" height="300" rx="18" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1120" height="4" rx="2" fill="url(#accent)"/>
+  <text x="48" y="66" fill="#A855F7" font-family="ui-monospace, monospace" font-size="13" font-weight="700">LLMOps &amp; MODEL COMPRESSION · SYSTEM #33</text>
+  <text x="48" y="110" fill="#F8FAFC" font-family="Inter, -apple-system, sans-serif" font-size="34" font-weight="800">OptiGPT: Pruned &amp; OpenVINO INT8 Causal LM Engine</text>
+  <text x="48" y="144" fill="#94A3B8" font-family="Inter, sans-serif" font-size="15.5">20% Uniform Attention-Head Pruning · AMP Fine-Tuning Recovery · INC Static INT8 · NNCF OpenVINO IR</text>
+  <g transform="translate(48, 178)" font-family="ui-monospace, monospace">
+    <rect x="0" y="0" width="240" height="72" rx="10" fill="#1E293B" stroke="#334155"/><text x="16" y="28" fill="#34D399" font-size="22" font-weight="800">118.56 MB</text><text x="16" y="52" fill="#94A3B8" font-size="12">OpenVINO INT8 IR (73 FQ Ops)</text>
+    <rect x="260" y="0" width="240" height="72" rx="10" fill="#1E293B" stroke="#334155"/><text x="276" y="28" fill="#60A5FA" font-size="22" font-weight="800">0.99995</text><text x="276" y="52" fill="#94A3B8" font-size="12">FP32-to-INT8 Logit Cosine Sim</text>
+    <rect x="520" y="0" width="240" height="72" rx="10" fill="#1E293B" stroke="#334155"/><text x="536" y="28" fill="#C084FC" font-size="22" font-weight="800">44.24 PPL</text><text x="536" y="52" fill="#94A3B8" font-size="12">Recovered from 639.63 Post-Prune</text>
+    <rect x="780" y="0" width="240" height="72" rx="10" fill="#1E293B" stroke="#334155"/><text x="796" y="28" fill="#FBBF24" font-size="22" font-weight="800">37.34 tok/s</text><text x="796" y="52" fill="#94A3B8" font-size="12">CPU INT8 IR (26.78 ms/tok)</text>
+  </g>
+</svg>
