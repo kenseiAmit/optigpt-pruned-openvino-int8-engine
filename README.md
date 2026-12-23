@@ -52,3 +52,8 @@ pytest -v
 optigpt inspect-ir
 optigpt report
 ```
+
+
+### Additional Empirical Telemetry
+
+![5-Stage Pruning, Fine-Tuning & OpenVINO INT8 Scorecard](docs/images/charts/stage_tradeoff_scorecard.png)
